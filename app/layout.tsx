@@ -60,6 +60,7 @@ export default function RootLayout({
                   <Link href="/portfolio" className="hover:text-neutral-100">My grants</Link>
                   <Link href="/institution" className="hover:text-neutral-100">Institution</Link>
                   <Link href="/admin" className="hover:text-neutral-100">Disputes</Link>
+                  <Link href="/help" className="hover:text-neutral-100">Help</Link>
                 </div>
               </div>
               <WalletButton />
