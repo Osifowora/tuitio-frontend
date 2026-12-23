@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 import { cacheHeaderRules } from "./lib/cacheStrategy";
+import { buildCspHeader } from "./lib/csp";
+
+const cspHeader = buildCspHeader();
 
 // A new build ID per deployment gives every release a fresh URL namespace for
 // HTML/RSC payloads, so CDN entries from a previous deploy cannot be reused.
@@ -17,7 +20,19 @@ const nextConfig: NextConfig = {
     turbopackFileSystemCacheForBuild: true,
   },
   async headers() {
-    return cacheHeaderRules();
+    // Security headers on every route, plus the per-path CDN cache rules.
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "Content-Security-Policy", value: cspHeader },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      ...cacheHeaderRules(),
+    ];
   },
 };
 
